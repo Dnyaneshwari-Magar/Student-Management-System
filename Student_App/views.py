@@ -32,6 +32,7 @@ class DeleteStudentView(DeleteView):
     model = Student_Info
     success_url = reverse_lazy('display_students')
 
+    
 
 
 # def home_view(request):
