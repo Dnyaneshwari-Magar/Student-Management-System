@@ -18,11 +18,20 @@ from django.contrib import admin
 from django.urls import path
 from Student_App import views
 
+# urlpatterns = [
+#     path('admin/', admin.site.urls),
+#     path('',views.home_view,name="home_view"),
+#     path('add_student',views.add_student_view,name="add_student"),
+#     path('display_student',views.display_student,name="display_students"),
+#     path('delete_student/<int:id>/',views.delete_student,name="delete_student"),
+#     path('update_student/<int:id>/',views.update_student,name="update_student"),
+# ]
+
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('',views.home_view,name="home_view"),
-    path('add_student',views.add_student_view,name="add_student"),
-    path('display_student',views.display_student,name="display_students"),
-    path('delete_student/<int:id>/',views.delete_student,name="delete_student"),
-    path('update_student/<int:id>/',views.update_student,name="update_student"),
+    path('',views.HomeView.as_view(),name="home"),
+    path('add/',views.AddStudentView.as_view(),name="add_student"),
+    path('students/',views.DisplayStudentView.as_view(),name="display_students"),
+    path('update/<int:pk>/',views.UpdateStudentView.as_view(),name='update_student'),
+    path('delete/<int:pk>/',views.DeleteStudentView.as_view(),name='delete_student'),
+
 ]
